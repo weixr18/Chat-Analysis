@@ -1,4 +1,5 @@
 import os, json, re, sys
+from collections import defaultdict
 import pandas as pd
 import yaml
 from fix_uid import fix_uids_for_group
@@ -159,6 +160,27 @@ def process_group(chat, config):
     return personal_topics
 
 
+def split_by_month(topics):
+    """按 StartTime 的年月分组。"""
+    monthly = defaultdict(list)
+    for t in topics:
+        month = t.get('StartTime', '')[:7]  # "YYYY-MM"
+        if month:
+            monthly[month].append(t)
+    return dict(monthly)
+
+
+def write_monthly(topics, out_dir):
+    """将 topics 按月拆分写入 out_dir/{YYYY-MM}.json。"""
+    os.makedirs(out_dir, exist_ok=True)
+    monthly = split_by_month(topics)
+    for month, month_topics in sorted(monthly.items()):
+        out_path = os.path.join(out_dir, f'{month}.json')
+        with open(out_path, 'w', encoding='utf-8') as f:
+            json.dump(month_topics, f, ensure_ascii=False, indent=2)
+    return len(monthly)
+
+
 def main():
     config_path = os.path.join(SCRIPT_DIR, 'config.yaml')
     config = load_config(config_path)
@@ -170,24 +192,20 @@ def main():
     for chat in groups:
         personal = process_group(chat, config)
 
-        # 写每群的输出
+        # 写每群的按月输出
         out_dir = os.path.join(PROJECT_ROOT, 'res_dataset', chat)
-        os.makedirs(out_dir, exist_ok=True)
-        out_path = os.path.join(out_dir, 'personal.json')
-        with open(out_path, 'w', encoding='utf-8') as f:
-            json.dump(personal, f, ensure_ascii=False, indent=2)
-        print(f"  Written: {out_path} ({len(personal)} topics)")
+        n_months = write_monthly(personal, out_dir)
+        print(f"  Written: {out_dir}/ ({len(personal)} topics, {n_months} monthly files)")
 
         all_personal.extend(personal)
 
-    # 按时间排序，写合并输出
+    # 按时间排序，写合并的按月输出
     all_personal.sort(key=lambda t: t.get('StartTime', ''))
-    combined_path = os.path.join(PROJECT_ROOT, 'res_dataset', 'combined.json')
-    with open(combined_path, 'w', encoding='utf-8') as f:
-        json.dump(all_personal, f, ensure_ascii=False, indent=2)
+    combined_dir = os.path.join(PROJECT_ROOT, 'res_dataset', '_combined')
+    n_months = write_monthly(all_personal, combined_dir)
 
     print(f"\nDone! Total personal topics: {len(all_personal)}")
-    print(f"Combined output: {combined_path}")
+    print(f"Combined output: {combined_dir}/ ({n_months} monthly files)")
 
 
 if __name__ == '__main__':
