@@ -145,7 +145,7 @@ if __name__ == '__main__':
     print(f'总消息数: {df["count"].sum()}')
     print(f'时间范围: {df["start_time"].min()} ~ {df["end_time"].max()}')
     print(f'\n各群话题数:')
-    print(df.groupby('source_group')['count'].agg(['count', 'sum']))
+    print(df.groupby('source_group', observed=True)['count'].agg(['count', 'sum']))
     print(f'\nDataFrame columns: {list(df.columns)}')
     print(f'\n前3行:')
     print(df[['topic', 'start_time', 'count', 'source_group', 'speakers']].head(3).to_string())

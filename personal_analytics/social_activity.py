@@ -27,7 +27,7 @@ def plot_monthly_activity_stacked(df):
 
     groups = sorted(df['source_group'].unique())
     # 构建月度pivot
-    monthly = df.groupby(['year_month', 'source_group']).agg(
+    monthly = df.groupby(['year_month', 'source_group'], observed=True).agg(
         topic_count=('topic', 'count'),
         msg_count=('count', 'sum')
     ).reset_index()
@@ -68,7 +68,7 @@ def plot_monthly_by_group(df):
 
     for ax, group in zip(axes, groups):
         gdf = df[df['source_group'] == group]
-        monthly = gdf.groupby('year_month').agg(
+        monthly = gdf.groupby('year_month', observed=True).agg(
             msg_count=('count', 'sum'),
             topic_count=('topic', 'count')
         ).reset_index()
@@ -95,7 +95,7 @@ def plot_hourly_distribution(df):
     """24小时分布（柱状图）"""
     ensure_dir()
 
-    hourly = df.groupby('hour').agg(
+    hourly = df.groupby('hour', observed=True).agg(
         msg_count=('count', 'sum'),
         topic_count=('topic', 'count')
     )
@@ -134,7 +134,7 @@ def plot_weekday_heatmap(df):
     groups = sorted(df['source_group'].unique())
     weekdays = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
 
-    heat_data = df.groupby(['source_group', 'weekday']).agg(
+    heat_data = df.groupby(['source_group', 'weekday'], observed=True).agg(
         msg_count=('count', 'sum')
     ).reset_index()
 

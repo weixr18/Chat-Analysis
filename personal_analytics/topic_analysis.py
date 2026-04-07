@@ -173,7 +173,7 @@ def plot_category_trends(df, topic_categories):
     df_copy = df.copy()
     df_copy['category'] = df_copy['topic'].map(topic_categories).fillna('其他')
 
-    monthly = df_copy.groupby(['year_month', 'category']).agg(
+    monthly = df_copy.groupby(['year_month', 'category'], observed=True).agg(
         msg_count=('count', 'sum')
     ).reset_index()
 

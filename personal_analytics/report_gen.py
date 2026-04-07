@@ -41,11 +41,11 @@ def _collect_overview(df, me_name, contacts):
     total_days = (df['start_time'].max() - df['start_time'].min()).days + 1
 
     # 各群消息数排名
-    group_stats = df.groupby('source_group')['count'].sum().sort_values(ascending=False)
+    group_stats = df.groupby('source_group', observed=True)['count'].sum().sort_values(ascending=False)
     group_ranking = {g: int(v) for g, v in group_stats.items()}
 
     # 各群话题数
-    group_topic_count = df.groupby('source_group')['topic'].count().sort_values(ascending=False)
+    group_topic_count = df.groupby('source_group', observed=True)['topic'].count().sort_values(ascending=False)
     group_topics = {g: int(v) for g, v in group_topic_count.items()}
 
     # 各群占比
@@ -68,7 +68,7 @@ def _collect_overview(df, me_name, contacts):
 def _collect_activity(df):
     """社交活跃度数据"""
     # 月度趋势
-    monthly = df.groupby('year_month')['count'].sum()
+    monthly = df.groupby('year_month', observed=True)['count'].sum()
     peak_month = monthly.idxmax()
     peak_val = int(monthly.max())
     avg_monthly = int(monthly.mean())
@@ -77,13 +77,13 @@ def _collect_activity(df):
     monthly_top5 = {str(k): int(v) for k, v in top5_months.items()}
 
     # 24h分布（完整数据）
-    hourly = df.groupby('hour')['count'].sum()
+    hourly = df.groupby('hour', observed=True)['count'].sum()
     hourly_full = {str(h): int(hourly.get(h, 0)) for h in range(24)}
     peak_hour = int(hourly.idxmax())
     night_pct = float(hourly.loc[0:5].sum() / hourly.sum() * 100) if hourly.sum() > 0 else 0
 
     # 星期分布（完整数据）
-    weekday = df.groupby('weekday')['count'].sum()
+    weekday = df.groupby('weekday', observed=True)['count'].sum()
     weekday_names = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
     weekday_full = {weekday_names[k]: int(v) for k, v in weekday.items()}
     peak_weekday = weekday_names[int(weekday.idxmax())]
@@ -225,14 +225,14 @@ def _collect_fun_stats(df):
     total_days = (df['start_time'].max() - df['start_time'].min()).days + 1
 
     # 社交蝴蝶：每月参与群数
-    monthly_groups = df.groupby('year_month')['source_group'].nunique()
+    monthly_groups = df.groupby('year_month', observed=True)['source_group'].nunique()
     max_groups_month = monthly_groups.idxmax()
     # 找到首次同时活跃在3个群以上的月份
     multi_group_months = monthly_groups[monthly_groups >= 3]
     first_multi = multi_group_months.index[0] if len(multi_group_months) > 0 else None
 
     # 单日消息最多的一天
-    daily = df.groupby(df['start_time'].dt.date)['count'].sum()
+    daily = df.groupby(df['start_time'].dt.date, observed=True)['count'].sum()
     busiest_day = daily.idxmax()
     busiest_day_msgs = int(daily.max())
 

@@ -38,7 +38,7 @@ def plot_night_owl_radar(df):
 
     for gi, group in enumerate(groups):
         gdf = df[df['source_group'] == group]
-        hourly = gdf.groupby('hour')['count'].sum()
+        hourly = gdf.groupby('hour', observed=True)['count'].sum()
         # 分6段
         segments = []
         for i in range(6):
@@ -210,7 +210,7 @@ def plot_social_butterfly(df):
     """社交蝴蝶指数 - 每月参与群数"""
     ensure_dir()
 
-    monthly_groups = df.groupby('year_month')['source_group'].nunique()
+    monthly_groups = df.groupby('year_month', observed=True)['source_group'].nunique()
     monthly_groups = monthly_groups.reindex(sorted(monthly_groups.index))
 
     fig, ax = plt.subplots(figsize=(16, 5))
