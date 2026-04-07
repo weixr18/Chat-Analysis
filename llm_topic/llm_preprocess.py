@@ -46,13 +46,13 @@ def llm_preprocess(user_id_list):
             'CreateTime': int(START_TIME),
             'localId': int(START_MESSAGE),
         }
-        with open(file_name, 'w', encoding='utf8') as file: 
-            for _, row in month_df.iterrows():
+        with open(file_name, 'w', encoding='utf8') as file:
+            for idx, (_, row) in enumerate(month_df.iterrows()):
                 row["StrContent"] = row["StrContent"].replace("\n", "").replace("\r", "")
                 line = f'u:{row["NickName"]} ' + \
                     f'c:"{row["StrContent"]}" ' + \
                     f't:{int(row["CreateTime"])-START_TIME} ' + \
-                    f'id:{int(row["localId"])-START_MESSAGE}\n'
+                    f'id:{idx}\n'
                 file.write(line)
         print(f'File {file_name} has {len(month_df)} rows.')
     with open(TMP_START_FILE, "w", encoding="utf-8") as json_file:

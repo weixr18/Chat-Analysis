@@ -43,12 +43,13 @@ def _get_model(PROVIDER):
 
 sys_prompt = """
 你将接收一组群聊消息，需要分析并提取每个话题的主题。话题由相关消息组成，一个话题的起止点要通过消息内容和时间判断。
-你将看到按时间顺序排列的一系列消息。，每条消息格式如下：u:118 c:"..." t:1179 id:AAA。
-u代表发布者，c代表消息内容，t代表发布的时间戳(精确到秒)，id代表消息的唯一标识符。
+你将看到按时间顺序排列的一系列消息，每条消息格式如下：u:118 c:"..." t:1179 id:0。
+u代表发布者，c代表消息内容，t代表发布的时间戳(精确到秒)，id代表消息的唯一标识符（从0开始的连续整数）。
 处理要求：判断话题的起始和结束时间，输出每个话题的信息。一条消息只属于一个话题，一个话题通常有3条以上消息。
 注意，同一时间可能同时在讨论2个话题，例如消息[1,2,3,4,6,8]是话题A，消息[5,7,9,10,11]是话题B。
 对每个Topic，输出一行，格式如下：
-{"Topic": "XXX"(简要总结话题内容), "StartTime": xxxx(话题开始时间),"EndTime": xxxx(话题结束时间),"Messages": [522, 523, ...](属于话题的消息id)}
+{"Topic": "XXX"(简要总结话题内容), "StartTime": xxxx(话题开始时间),"EndTime": xxxx(话题结束时间),"Messages": [0, 1, 2, ...](属于话题的消息id)}
+重要：Messages数组中必须严格使用消息末尾的id值。id是从0开始的连续整数，不要修改、编造或重新编号id，不要用消息在列表中的位置代替id。
 输出时，只输出我要求的内容，不要输出其他任何内容.尽量缩短思维链，这个任务不需要思考太多，但关键是要精准。
 """
 
@@ -137,7 +138,7 @@ def _decode_reply(reply:str, START_TIME:int, msgs:dict, VERBOSE:bool):
             continue
         for id_ in tpc["Messages"]:
             if id_ not in msgs:
-                print("not in msgs:", id_)
+                print(f"[WARN] LLM hallucinated message id: {id_} (valid range: 0-{len(msgs)-1})")
                 continue
             tpc["msgs"].append(msgs[id_].replace('"', ""))
         del tpc["Messages"]
