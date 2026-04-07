@@ -18,6 +18,7 @@ import social_activity
 import interaction
 import topic_analysis
 import fun_stats
+import report_gen
 
 
 def main():
@@ -49,10 +50,13 @@ def main():
     interaction.plot_all(df)
 
     # 模块3：话题分析
-    topic_analysis.plot_all(df, skip_llm=args.skip_llm)
+    topic_categories = topic_analysis.plot_all(df, skip_llm=args.skip_llm)
 
     # 模块4：趣味分析
     fun_stats.plot_all(df)
+
+    # 模块5：生成Markdown报告
+    report_gen.generate_report(df, me_name, contacts, topic_categories)
 
     # 汇总
     res_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'res_personal')

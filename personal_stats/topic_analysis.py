@@ -243,3 +243,5 @@ def plot_all(df, skip_llm=False):
     plot_category_donut(df, topic_categories)
     plot_category_trends(df, topic_categories)
     plot_top_topics(df)
+
+    return topic_categories
