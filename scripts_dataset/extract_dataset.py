@@ -1,6 +1,7 @@
 import os, json, re, sys
 import pandas as pd
 import yaml
+from fix_uid import fix_uids_for_group
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.join(SCRIPT_DIR, '..')
@@ -147,8 +148,8 @@ def process_group(chat, config):
     # Step 3: 解析 nickname
     u_id_to_display = resolve_nicknames(u_id_to_wxid, u_id_to_nickname, config)
 
-    # Step 4: 加载 LLM output
-    all_topics = load_llm_output(chat)
+    # Step 4: 加载 LLM output 并修复 u_id
+    all_topics = fix_uids_for_group(chat)
     print(f"  Total topics loaded: {len(all_topics)}")
 
     # Step 5: 过滤和转换

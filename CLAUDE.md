@@ -18,6 +18,8 @@ WeChat group chat analysis toolkit with two modules:
 ```
 scripts/              # Basic stats: preprocess, stats, word_cloud
 scripts_dataset/      # Personal dataset extraction from LLM results
+  fix_uid.py          #   Two-stage fix for LLM hallucinated u_id mappings
+  extract_dataset.py  #   Dataset extraction (integrates u_id fix)
 llm_topic/            # LLM topic extraction pipeline
 data/{ChatCode}/      # Chat data (gitignored): origin/, cleaned/, merged/, llm/
 res/{ChatCode}/       # Generated charts/wordclouds
@@ -50,6 +52,10 @@ python extract_dataset.py
 - `scripts/f_params.py` — chat paths, months, user lists, periods (gitignored, create your own)
 - `llm_topic/f_params.py` — LLM API keys, model configs (gitignored)
 - `scripts_dataset/config.yaml` — wxid, contact nicknames, group list
+
+## Known Issues
+
+- **LLM u_id hallucination**: LLM may alter user IDs in output (e.g., `u:59` in input becomes `u:57` in output). `scripts_dataset/fix_uid.py` fixes this via two-stage content matching against input files.
 
 ## Data Conventions
 

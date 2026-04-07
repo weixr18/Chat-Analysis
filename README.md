@@ -6,12 +6,14 @@
 
 ```
 data/{chat}/cleaned/messages.csv   ──>  重建 u_id <-> wxid 映射
-data/{chat}/llm/output/*.txt       ──>  加载话题聚类结果
+data/{chat}/llm/input/*.txt       ──>  构建 content -> correct_uid 映射
+data/{chat}/llm/output/*.txt      ──>  修复u_id + 加载话题聚类结果
                                             │
+scripts_dataset/fix_uid.py         ──>  两阶段修复LLM幻觉导致的u_id错误
 scripts_dataset/config.yaml        ──>  指定"我"的wxid + 联系人nickname
                                             │
                                             ▼
-                                  过滤含"我"的话题，替换 u:N 为 nickname
+                                  修正u_id，过滤含"我"的话题，替换 u:N 为 nickname
                                             │
                                             ▼
 res_dataset/{chat}/personal.json   ──>  每群的个人数据集
@@ -23,7 +25,8 @@ res_dataset/combined.json          ──>  全群合并，按时间排序
 ```
 scripts_dataset/
   config.yaml           # 配置：我的wxid、联系人nickname映射、群组列表
-  extract_dataset.py    # 数据集提取脚本
+  fix_uid.py            # 修复LLM幻觉导致的u_id映射错误
+  extract_dataset.py    # 数据集提取脚本（集成u_id修复）
 
 res_dataset/
   {group}/
