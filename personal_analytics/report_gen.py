@@ -9,7 +9,7 @@ import numpy as np
 from openai import OpenAI
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RES_DIR = os.path.join(BASE_DIR, 'res_personal')
+RES_DIR = os.path.join(BASE_DIR, 'res', 'personal_analytics')
 REPORT_PATH = os.path.join(RES_DIR, 'personal_report.md')
 
 DEFAULT_PROVIDER = 'kimi'
@@ -18,7 +18,7 @@ DEFAULT_PROVIDER = 'kimi'
 def _get_api_client():
     """复用 topic_analysis 的 API 配置"""
     import sys
-    sys.path.insert(0, os.path.join(BASE_DIR, 'llm_topic'))
+    sys.path.insert(0, os.path.join(BASE_DIR, 'extract_topic'))
     from f_params import api_settings
 
     config = api_settings[DEFAULT_PROVIDER]

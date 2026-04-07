@@ -13,7 +13,7 @@ plt.rcParams['font.sans-serif'] = ['SimHei']
 plt.rcParams['axes.unicode_minus'] = False
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RES_DIR = os.path.join(BASE_DIR, 'res_personal')
+RES_DIR = os.path.join(BASE_DIR, 'res', 'personal_analytics')
 CACHE_PATH = os.path.join(RES_DIR, 'topic_categories.json')
 
 COLORS = list(plt.cm.tab20.colors)
@@ -37,10 +37,10 @@ def ensure_dir():
 
 
 def _get_api_client():
-    """从 llm_topic/f_params.py 获取API配置，创建OpenAI客户端"""
+    """从 extract_topic/f_params.py 获取API配置，创建OpenAI客户端"""
     from openai import OpenAI
     import sys
-    sys.path.insert(0, os.path.join(BASE_DIR, 'llm_topic'))
+    sys.path.insert(0, os.path.join(BASE_DIR, 'extract_topic'))
     from f_params import api_settings
 
     config = api_settings[DEFAULT_PROVIDER]

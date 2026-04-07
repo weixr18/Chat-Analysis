@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""数据加载模块：从 res_dataset 读取所有JSON文件，解析为DataFrame"""
+"""数据加载模块：从 res/personal_dataset 读取所有JSON文件，解析为DataFrame"""
 
 import json
 import os
@@ -9,8 +9,8 @@ import pandas as pd
 import yaml
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATASET_DIR = os.path.join(BASE_DIR, 'res_dataset')
-CONFIG_PATH = os.path.join(BASE_DIR, 'scripts_dataset', 'config.yaml')
+DATASET_DIR = os.path.join(BASE_DIR, 'res', 'personal_dataset')
+CONFIG_PATH = os.path.join(BASE_DIR, 'personal_dataset', 'config.yaml')
 
 
 def load_config():

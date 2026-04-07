@@ -12,7 +12,7 @@ from utils import chat
 
 
 MESSAGES_FILE = f'../data/{chat}/cleaned/text.csv'
-RES_DIR = f'../res/{chat}'
+RES_DIR = f'../res/clean_data/{chat}'
 
 df = pd.read_csv(MESSAGES_FILE)
 print(f'Column names: {df.columns.tolist()}')

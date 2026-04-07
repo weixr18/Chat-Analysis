@@ -193,7 +193,7 @@ def main():
         personal = process_group(chat, config)
 
         # 写每群的按月输出
-        out_dir = os.path.join(PROJECT_ROOT, 'res_dataset', chat)
+        out_dir = os.path.join(PROJECT_ROOT, 'res', 'personal_dataset', chat)
         n_months = write_monthly(personal, out_dir)
         print(f"  Written: {out_dir}/ ({len(personal)} topics, {n_months} monthly files)")
 
@@ -201,7 +201,7 @@ def main():
 
     # 按时间排序，写合并的按月输出
     all_personal.sort(key=lambda t: t.get('StartTime', ''))
-    combined_dir = os.path.join(PROJECT_ROOT, 'res_dataset', '_combined')
+    combined_dir = os.path.join(PROJECT_ROOT, 'res', 'personal_dataset', '_combined')
     n_months = write_monthly(all_personal, combined_dir)
 
     print(f"\nDone! Total personal topics: {len(all_personal)}")

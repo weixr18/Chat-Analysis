@@ -9,42 +9,42 @@ data/{chat}/cleaned/messages.csv   ──>  重建 u_id <-> wxid 映射
 data/{chat}/llm/input/*.txt       ──>  构建 content -> correct_uid 映射
 data/{chat}/llm/output/*.txt      ──>  修复u_id + 加载话题聚类结果
                                             │
-scripts_dataset/fix_uid.py         ──>  两阶段修复LLM幻觉导致的u_id错误
-scripts_dataset/config.yaml        ──>  指定"我"的wxid + 联系人nickname
+personal_dataset/fix_uid.py        ──>  两阶段修复LLM幻觉导致的u_id错误
+personal_dataset/config.yaml       ──>  指定"我"的wxid + 联系人nickname
                                             │
                                             ▼
                                   修正u_id，过滤含"我"的话题，替换 u:N 为 nickname
                                             │
                                             ▼
-res_dataset/{group}/YYYY-MM.json   ──>  每群每月的个人数据集
-res_dataset/_combined/             ──>  全群合并，按时间排序
+res/personal_dataset/{group}/YYYY-MM.json  ──>  每群每月的个人数据集
+res/personal_dataset/_combined/            ──>  全群合并，按时间排序
                                             │
-personal_stats/main.py             ──>  个人社交分析可视化
+personal_analytics/main.py         ──>  个人社交分析可视化
                                             │
                                             ▼
-res_personal/*.png                 ──>  16张可视化图表
+res/personal_analytics/*.png       ──>  16张可视化图表
 ```
 
 ## 项目结构
 
 ```
-scripts_dataset/
+personal_dataset/
   config.yaml           # 配置：我的wxid、联系人nickname映射、群组列表
   fix_uid.py            # 修复LLM幻觉导致的u_id映射错误
   extract_dataset.py    # 数据集提取脚本（集成u_id修复）
 
-personal_stats/
-  data_loader.py        # 从 res_dataset 加载数据为 DataFrame
+personal_analytics/
+  data_loader.py        # 从 res/personal_dataset 加载数据为 DataFrame
   social_activity.py    # 社交活跃度曲线（月度、分时、星期、时长）
   interaction.py        # 互动排名（Top伙伴、年度变化、群分布）
   topic_analysis.py     # 话题分析（LLM分类，支持缓存）
   fun_stats.py          # 趣味分析（夜猫子、马拉松、活跃日历、蝴蝶指数）
   main.py               # 入口：python main.py [--skip-llm]
 
-res_dataset/
+res/personal_dataset/
   {group}/YYYY-MM.json  # 该群每月含"我"参与的话题
   _combined/            # 所有群合并，按 StartTime 排序
-res_personal/
+res/personal_analytics/
   *.png                 # 个人社交分析图表（16张）
 ```
 
@@ -53,7 +53,7 @@ res_personal/
 ### 运行
 
 ```sh
-cd personal_stats
+cd personal_analytics
 python main.py              # 全部分析（含LLM话题分类，需API key）
 python main.py --skip-llm   # 跳过LLM，仅用已有缓存做可视化
 ```
@@ -81,9 +81,9 @@ python main.py --skip-llm   # 跳过LLM，仅用已有缓存做可视化
 
 ### LLM 话题分类
 
-`topic_analysis.py` 使用 LLM API 对话题进行自动分类，结果缓存在 `res_personal/topic_categories.json`。
+`topic_analysis.py` 使用 LLM API 对话题进行自动分类，结果缓存在 `res/personal_analytics/topic_categories.json`。
 - 仅发送 `Topic` 字段，不会上传 `msgs` 内容
-- API 配置复用 `llm_topic/f_params.py`
+- API 配置复用 `extract_topic/f_params.py`
 - 支持断点续传（每批保存缓存）
 
 ## 配置说明 (`config.yaml`)
@@ -122,7 +122,7 @@ groups:                       # 要处理的群组列表
 ## 数据集提取运行
 
 ```sh
-cd scripts_dataset
+cd personal_dataset
 python extract_dataset.py
 ```
 

@@ -59,7 +59,7 @@ def main():
     report_gen.generate_report(df, me_name, contacts, topic_categories)
 
     # 汇总
-    res_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'res_personal')
+    res_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'res', 'personal_analytics')
     print('\n' + '=' * 50)
     print(f'所有图表已保存至: {res_dir}/')
     pngs = sorted([f for f in os.listdir(res_dir) if f.endswith('.png')])

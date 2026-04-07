@@ -18,6 +18,7 @@ def create_dirs():
             os.mkdir(path)
     test_and_mkdir("../data/")
     test_and_mkdir("../res/")
+    test_and_mkdir("../res/clean_data/")
     dirs = [
         f"../data/{chat}/",
         f"../data/{chat}/cleaned/",
@@ -26,9 +27,9 @@ def create_dirs():
         f"../data/{chat}/llm/output/",
         f"../data/{chat}/merged/",
         f"../data/{chat}/origin/",
-        f"../res/{chat}/",
-        f"../res/{chat}/wordcloud/",
-        f"../res/{chat}/user/",
+        f"../res/clean_data/{chat}/",
+        f"../res/clean_data/{chat}/wordcloud/",
+        f"../res/clean_data/{chat}/user/",
     ]
     for dir_ in dirs:
         test_and_mkdir(dir_)

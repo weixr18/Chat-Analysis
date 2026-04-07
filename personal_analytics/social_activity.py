@@ -12,7 +12,7 @@ plt.rcParams['font.sans-serif'] = ['SimHei']
 plt.rcParams['axes.unicode_minus'] = False
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RES_DIR = os.path.join(BASE_DIR, 'res_personal')
+RES_DIR = os.path.join(BASE_DIR, 'res', 'personal_analytics')
 
 COLORS = list(plt.cm.tab20.colors)
 

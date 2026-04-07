@@ -11,7 +11,7 @@ from utils import chat
 
 
 MERGED_DIR = f'../data/{chat}/merged'
-WORDCLOUD_DIR = f'../res/{chat}/wordcloud'
+WORDCLOUD_DIR = f'../res/clean_data/{chat}/wordcloud'
 TOPICS_PURE_FILE = f'../data/{chat}/llm/topics_pure.csv'
 
 
